@@ -8,7 +8,7 @@ Generate 10 viral video ideas that sound like YOU — not like AI. The skill lea
 ## What It Does
 
 1. **First run:** asks your name, niche, audience, and a few hook examples so it learns your voice
-2. **Researches your niche** — scans Reddit, Google Trends, TikTok, and Instagram for pain points, limiting beliefs, and trending topics
+2. **Researches your niche:** scans Reddit, Google Trends, TikTok, Instagram, and X for pain points, limiting beliefs, and trending topics
 3. **Generates 10 ideas** in YOUR voice — each with a hook, format, angle, and proof anchor
 4. **Every hook passes a quality filter** — avatar test, specificity test, anti-complexity test, and proof anchor
 5. **Pick any idea** and the skill will write the full script (or hand off to `/script`)
@@ -19,7 +19,14 @@ Generate 10 viral video ideas that sound like YOU — not like AI. The skill lea
 
 - A Mac, Linux, or Windows computer
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed and working
-- An [Apify](https://apify.com) account (free tier works) — for TikTok/Instagram trend scraping. **Optional** — the skill still works without it using web search only.
+- An [Apify](https://apify.com) account (free tier works) for TikTok, Instagram, and X trend scraping. **Optional.** The skill still works without it using web search only.
+
+For X research, the Skill routes recent-post analysis through the
+[Xquik X Tweet Scraper](https://apify.com/xquik/x-tweet-scraper) and optional
+audience analysis through the
+[Xquik X Follower Scraper](https://apify.com/xquik/x-follower-scraper).
+
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
 
 Don't worry about connecting these manually — the skill walks you through everything on first run.
 
