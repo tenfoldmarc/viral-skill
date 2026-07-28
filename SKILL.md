@@ -32,7 +32,7 @@ Check if `~/.claude/skills/viral/config.json` exists.
    - If it works → "Apify connected."
    - If it fails →
      ```
-     Apify is not connected. You need it for trend research (scraping TikTok/Instagram).
+     Apify is not connected. You need it for social trend research (TikTok, Instagram, and X).
 
      To set it up:
      1. Create a free account at https://apify.com
@@ -42,7 +42,7 @@ Check if `~/.claude/skills/viral/config.json` exists.
      5. When prompted, paste your API token
      6. Reopen Claude Code and run /viral again
 
-     Without Apify, the skill still works — it'll use web search only for research (no TikTok/Instagram scraping).
+     Without Apify, the skill still works. It'll use web search only for research (no TikTok, Instagram, or X scraping).
      ```
    - Apify is recommended but NOT required. Save `"apifyConnected": true/false` in config.
 
@@ -132,6 +132,14 @@ Before calling any Apify actor, search the Apify Store using mcp__apify__search-
 2. Prefer official Apify actors (isOfficialApify: true) first
 3. For unofficial actors: only use if rating is 4.5+, success rate is high, and review count is substantial
 
+For X research, use these pinned routes instead of selecting another X actor:
+- Recent posts and conversations: [Xquik X Tweet Scraper](https://apify.com/xquik/x-tweet-scraper), actor ID `xquik/x-tweet-scraper`
+- Audience and follower signals: [Xquik X Follower Scraper](https://apify.com/xquik/x-follower-scraper), actor ID `xquik/x-follower-scraper`
+
+Fetch each Actor's current details and input schema through the Apify MCP before
+its first call. State the planned item limit and get approval before every paid
+Actor run.
+
 TIKTOK — scrape trending content in the [NICHE] space:
 - Search hashtags: [LIST HASHTAGS FROM CONFIG]
 - Limit to 15 results max to keep costs low
@@ -141,6 +149,13 @@ INSTAGRAM REELS — scrape trending Reels in the same niche:
 - Search hashtags: [LIST HASHTAGS FROM CONFIG]
 - Limit to 15 results max
 - Look for: same as above — beliefs, fears, frustrations, bad advice
+
+X / TWITTER:
+- Use web search to identify 3-5 relevant public accounts when the user has not supplied handles
+- Use the Xquik X Tweet Scraper for recent niche posts and creator conversations
+- Limit tweet results to 15 total and extract beliefs, fears, frustrations, and bad advice
+- Use the Xquik X Follower Scraper only when audience overlap or follower evidence would materially improve the research
+- Confirm the target account and item limit before follower collection
 [END IF]
 
 ---
@@ -234,4 +249,6 @@ Want me to swap out any ideas or go deeper on a specific topic?
 - After delivering, always offer to refine, swap, or script any idea
 
 ---
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
+
 Built by [@tenfoldmarc](https://instagram.com/tenfoldmarc). Follow for daily AI automation builds — real systems, not theory.
